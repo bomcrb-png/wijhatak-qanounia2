@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14243b">
+<title>وجهتك قانونية</title>
+<style>
+:root{--navy:#172b46;--navy2:#213b5c;--gold:#c5a46d;--goldp:#f5efe5;--ink:#253247;--muted:#8792a2;--line:#edf0f4;--bg:#f7f8fa;--white:#fff;--green:#27866e;--shadow:0 12px 34px rgba(22,42,68,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1120px;margin:auto;min-height:100vh;background:#fff;box-shadow:0 0 50px #1b2c4210;position:relative;padding-bottom:86px}
+header{height:88px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);z-index:10}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:60px;height:60px;flex:0 0 60px;border-radius:18px;background:var(--navy);display:grid;place-items:center;overflow:hidden}.logo img{width:100%;height:100%;object-fit:cover}.brand strong{display:block;color:var(--navy);font-size:25px;font-weight:800;line-height:1.25}.brand small{color:var(--muted);font-size:13px}
+.header-actions{display:flex;gap:10px;align-items:center}.iconbtn{border:1px solid var(--line);background:#fff;width:40px;height:40px;border-radius:13px;color:var(--navy);font-size:18px}.avatar{width:39px;height:39px;border-radius:50%;background:var(--goldp);color:var(--navy);display:grid;place-items:center;font-weight:700}
+main{padding:28px 30px}.page{display:none;animation:fade .22s ease}.page.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(115deg,#172b46,#294665);border-radius:24px;padding:30px;color:white;position:relative;overflow:hidden;min-height:220px}.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff20;border-radius:50%;left:-70px;top:-95px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff06}.eyebrow{color:#e1c99f;font-size:12px;letter-spacing:.4px}.hero h1{font-size:29px;line-height:1.5;margin:10px 0 7px;max-width:520px}.hero p{color:#d7e0ea;margin:0 0 20px;font-size:14px}.hero button{border:0;background:var(--gold);color:#172b46;border-radius:12px;padding:11px 20px;font-weight:700}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 15px}.section-head h2{font-size:18px;color:var(--navy);margin:0}.sub{color:var(--muted);font-size:12px}.textbtn{border:0;background:none;color:#a1804f;font-weight:700}
+.searchbox{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:7px 14px;box-shadow:0 4px 18px #1b2c4207}.searchbox input{border:0;outline:0;flex:1;min-width:0;padding:10px;color:var(--ink)}.searchbox button{border:0;border-radius:11px;background:var(--navy);color:white;padding:10px 17px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.cat{border:1px solid var(--line);background:#fff;border-radius:17px;padding:18px 12px;text-align:center;transition:.2s}.cat:hover{border-color:#d9c39e;transform:translateY(-2px)}.cat .ico{width:48px;height:48px;border-radius:15px;background:#f7f3ec;color:#9b7847;margin:0 auto 10px;display:grid;place-items:center;font-size:23px}.cat b{display:block;color:var(--navy);font-size:14px}.cat small{color:var(--muted);font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.stat{background:#fbfcfd;border:1px solid var(--line);padding:15px;border-radius:15px}.stat b{font-size:21px;color:var(--navy);display:block}.stat span{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.pro{border:1px solid var(--line);border-radius:17px;padding:16px;display:flex;gap:13px;background:#fff}.pro-avatar{flex:0 0 54px;height:54px;border-radius:17px;background:#edf1f6;color:var(--navy);display:grid;place-items:center;font-size:23px}.pro-info{flex:1;min-width:0}.pro-info h3{margin:2px 0 5px;color:var(--navy);font-size:15px}.pro-info p{margin:0 0 7px;color:var(--muted);font-size:12px}.tag{display:inline-block;background:#f7f3ec;color:#987748;padding:4px 8px;border-radius:7px;font-size:10px}.pro-actions{display:flex;gap:7px;margin-top:11px}.primary,.secondary{border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700}.primary{border:0;background:var(--navy);color:#fff}.secondary{border:1px solid var(--line);background:white;color:var(--navy)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.filters select,.field input,.field select,.field textarea{border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px;color:var(--ink);outline:none}.filters select{min-width:130px}
+.panel{border:1px solid var(--line);border-radius:18px;padding:19px;background:#fff}.empty{text-align:center;padding:38px 15px;color:var(--muted)}.empty .big{font-size:35px;margin-bottom:10px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.field label{font-size:12px;color:var(--navy);font-weight:700}.field input,.field select,.field textarea{width:100%}.field textarea{min-height:90px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:10px;color:var(--muted);font-size:12px}.tab.active{background:var(--navy);border-color:var(--navy);color:white}
+.library-item,.message,.favorite-item{display:flex;align-items:center;gap:13px;padding:15px 0;border-bottom:1px solid var(--line)}.docicon{width:42px;height:42px;border-radius:13px;background:#f7f3ec;color:#a07f4d;display:grid;place-items:center;font-size:19px}.library-item strong,.message strong{display:block;color:var(--navy);font-size:14px}.library-item small,.message small{color:var(--muted);font-size:11px}.library-item .grow,.message .grow{flex:1}
+.bottomnav{position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);width:min(1120px,100%);height:75px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding:5px 10px env(safe-area-inset-bottom);box-shadow:0 -7px 25px #172b4608}.navitem{border:0;background:none;color:#9aa3af;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;min-width:53px}.navitem span{font-size:20px}.navitem.active{color:var(--navy);font-weight:800}.navitem.active span{color:var(--gold)}
+.page-title{margin:4px 0 6px;color:var(--navy);font-size:23px}.page-desc{margin:0 0 20px;color:var(--muted);font-size:13px}.profile-head{display:flex;align-items:center;gap:16px;padding:20px;background:#f9fafb;border-radius:17px;margin-bottom:17px}.profile-head .pro-avatar{width:70px;height:70px;font-size:30px}.profile-head h2{margin:0 0 5px;color:var(--navy)}.profile-head p{margin:0;color:var(--muted);font-size:12px}
+.request-list{margin-top:18px}.request-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.request-row strong{display:block;color:var(--navy);font-size:13px}.request-row small{color:var(--muted);font-size:11px}.status{background:#f7f3ec;color:#987748;border-radius:8px;padding:5px 9px;font-size:10px;white-space:nowrap}.chat-box{height:260px;overflow:auto;background:#f8f9fb;border:1px solid var(--line);border-radius:14px;padding:13px;margin:12px 0}.bubble{max-width:82%;padding:10px 12px;border-radius:13px;margin:8px 0;font-size:13px;line-height:1.6}.bubble.mine{background:var(--navy);color:#fff;margin-right:auto;border-bottom-left-radius:4px}.bubble.theirs{background:#fff;border:1px solid var(--line);color:var(--ink);margin-left:auto;border-bottom-right-radius:4px}.chat-compose{display:flex;gap:8px}.chat-compose input{flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:11px}.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50;font-size:13px}.toast.show{opacity:1}
+@media(max-width:650px){header{height:76px;padding:0 14px}main{padding:18px 15px}.hero{padding:23px 20px;min-height:205px}.hero h1{font-size:24px}.categories{grid-template-columns:repeat(2,1fr);gap:10px}.cards{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:18px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.bottomnav{height:70px}.navitem{min-width:0;font-size:9px}.brand{gap:10px}.logo{width:50px;height:50px;flex-basis:50px;border-radius:15px}.brand strong{font-size:20px}.brand small{font-size:11px}}
+
+.review-stars{color:#c49a52;letter-spacing:2px;font-size:19px}.review-card{border-bottom:1px solid var(--line);padding:12px 0}.review-card:last-child{border:0}
+.file-chip{display:inline-flex;align-items:center;gap:7px;background:#f5f7fa;border:1px solid var(--line);border-radius:9px;padding:7px 10px;margin:5px 5px 0 0;font-size:12px}
+</style>
+</head>
+<body><div class="app">
+<header><div class="brand"><div class="logo"><img src="data:image/png;base64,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" alt="شعار وجهتك قانونية: ميزان العدالة"></div><div><strong>وجهتك قانونية</strong><small>حلك القانوني في مكان واحد</small></div></div><div class="header-actions"><select id="languageSelect" aria-label="اختيار اللغة" onchange="changeLanguage(this.value)" style="border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;color:var(--navy);max-width:112px"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select><button class="iconbtn" onclick="go('messages')" aria-label="الرسائل">✉</button><button class="iconbtn" onclick="toast('لا توجد إشعارات جديدة')">♧</button><div class="avatar" onclick="go('account')">م</div></div></header>
+<main>
+<section class="page active" id="home">
+<div class="hero"><div class="eyebrow">منصتك للخدمات القانونية الرقمية</div><h1>تلقى المهني القانوني المناسب… بسهولة وثقة</h1><p>ابحث، اكتشف، وتواصل مع المهنيين القانونيين في ولايتك.</p><button onclick="go('search')">ابدأ البحث　←</button></div>
+<div class="section-head"><h2>ابحث حسب المهنة</h2><span class="sub">اختار التخصص المناسب</span></div>
+<div class="categories">
+<button class="cat" onclick="setCategory('محامي')"><div class="ico">⚖</div><b>محامون</b><small>استشارة ودفاع قانوني</small></button>
+<button class="cat" onclick="setCategory('موثق')"><div class="ico">▤</div><b>موثقون</b><small>عقود وتوثيق</small></button>
+<button class="cat" onclick="setCategory('محضر قضائي')"><div class="ico">⌕</div><b>محضرون قضائيون</b><small>تبليغ وتنفيذ</small></button>
+<button class="cat" onclick="setCategory('خبير')"><div class="ico">▦</div><b>خبراء</b><small>خبرة في مختلف المجالات</small></button>
+</div>
+<div class="section-head"><h2>مهنيون مقترحون</h2><button class="textbtn" onclick="go('search')">عرض الكل ←</button></div>
+<div class="cards" id="homePros"></div>
+<div class="stats"><div class="stat"><b>4</b><span>فئات مهنية</span></div><div class="stat"><b>48</b><span>ولاية جزائرية</span></div><div class="stat"><b>24/7</b><span>بحث متاح</span></div></div>
+
+<div class="section-head"><h2>خدمات إضافية</h2><span class="sub">اكتشف خدمات وجهتك قانونية</span></div>
+<div class="categories">
+<button class="cat" onclick="go('questions')"><div class="ico">؟</div><b>أسئلة واستفسارات</b><small>اطرح سؤالك القانوني</small></button>
+<button class="cat" onclick="go('ads')"><div class="ico">▣</div><b>إعلانات قانونية</b><small>إعلانات ومعلومات</small></button>
+<button class="cat" onclick="go('faq')"><div class="ico">i</div><b>الأسئلة الشائعة</b><small>أجوبة سريعة</small></button>
+<button class="cat" onclick="go('consultation')"><div class="ico">⚖</div><b>طلب استشارة</b><small>أرسل طلبك</small></button>
+<button class="cat" onclick="openLibraryTerms()"><div class="ico">📖</div><b>قاموس المصطلحات</b><small>ابحث عن معنى المصطلح</small></button>
+</div>
+</section>
+<section class="page" id="search"><h1 class="page-title">البحث عن مهني</h1><p class="page-desc">حدد المهنة والموقع للوصول إلى المهني المناسب.</p>
+<div class="searchbox"><span>⌕</span><input id="query" placeholder="اكتب اسم المهني أو التخصص..." oninput="renderSearch()"><button onclick="renderSearch()">بحث</button></div>
+<div class="filters"><select id="category" onchange="renderSearch()"><option value="">كل المهن</option><option>محامي</option><option>موثق</option><option>محضر قضائي</option><option>خبير</option></select><select id="wilaya" onchange="renderSearch()"><option value="">كل الولايات</option><option>الجزائر</option><option>وهران</option><option>البليدة</option><option>قسنطينة</option></select><select id="lawSpecialty" onchange="renderSearch()"><option value="">كل التخصصات</option><option>شؤون الأسرة</option><option>العقارات</option><option>القانون التجاري</option><option>القانون الجزائي</option><option>القانون المدني</option><option>قانون العمل</option><option>الخبرة المالية</option><option>الخبرة الاقتصادية</option><option>الخبرة العقارية</option><option>الخبرة المحاسبية</option><option>الخبرة التقنية</option></select></div>
+<div class="panel" style="margin:12px 0;padding:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+ <div class="docicon">⌖</div><div style="flex:1;min-width:150px"><strong style="color:var(--navy);font-size:14px">البحث حسب الموقع الجغرافي</strong><div class="sub" id="locationStatus">اعثر على المهنيين الأقرب إلى موقعك</div><div class="sub">تحديد الموقع متاح؛ المسافة الدقيقة تتطلب إضافة إحداثيات مكاتب المهنيين.</div></div>
+ <button class="primary" type="button" onclick="useMyLocation()">استخدم موقعي الحالي</button>
+</div>
+<div class="section-head"><h2>نتائج البحث</h2><span class="sub" id="resultCount"></span></div><div class="cards" id="searchResults"></div>
+</section>
+<section class="page" id="professional"><button class="textbtn" onclick="go('search')">← رجوع للنتائج</button><div id="professionalContent"></div></section>
+<section class="page" id="library"><h1 class="page-title">المكتبة القانونية</h1><p class="page-desc">فضاء للاطلاع على القوانين والقرارات والمراجع والمقالات والمصطلحات القانونية.</p><div class="tabs" id="libraryTabs"><button class="tab active" onclick="libraryTab('docs',this)">القوانين والمقالات</button><button class="tab" onclick="libraryTab('terms',this)">المصطلحات القانونية</button></div><div id="libraryDocs"><div class="searchbox"><span>⌕</span><input id="docQuery" placeholder="ابحث عن قانون أو موضوع..." oninput="filterDocs()"></div><div class="tabs" id="docTypeTabs"><button class="tab active" onclick="docTab('الكل',this)">الكل</button><button class="tab" onclick="docTab('قوانين',this)">قوانين</button><button class="tab" onclick="docTab('قرارات',this)">قرارات</button><button class="tab" onclick="docTab('مراجع',this)">مراجع</button><button class="tab" onclick="docTab('مقالات',this)">مقالات</button></div><div id="docs"></div><p class="sub" style="margin-top:16px">ملاحظة: الوثائق المعروضة هنا أمثلة توضيحية، ويجب ربط المكتبة بمصادر رسمية قبل إطلاق التطبيق.</p></div><div id="libraryTerms" style="display:none"><p class="page-desc">قاموس مبسط للمصطلحات القانونية، مع إمكانية البحث والتصفية حسب المجال.</p><div class="searchbox"><span>⌕</span><input id="libraryTermQuery" placeholder="ابحث عن مصطلح قانوني..." oninput="renderLibraryTerms()"><button onclick="renderLibraryTerms()">بحث</button></div><div class="tabs" id="libraryTermTabs"><button class="tab active" onclick="libraryTermTab('الكل',this)">الكل</button><button class="tab" onclick="libraryTermTab('مدني',this)">مدني</button><button class="tab" onclick="libraryTermTab('أسرة',this)">شؤون الأسرة</button><button class="tab" onclick="libraryTermTab('تجاري',this)">تجاري</button><button class="tab" onclick="libraryTermTab('جزائي',this)">جزائي</button></div><div id="libraryTermsList"></div><p class="sub" style="margin-top:15px">الشروحات للتوعية العامة ولا تعوض استشارة مهني قانوني، وقد يختلف التطبيق حسب الحالة والنص القانوني.</p></div></section>
+<section class="page" id="dictionary">
+<h1 class="page-title">قاموس المصطلحات القانونية</h1>
+<p class="page-desc">ابحث عن معنى المصطلحات القانونية بشرح مبسط.</p>
+<div class="searchbox"><span>⌕</span><input id="termQuery" placeholder="اكتب المصطلح الذي تبحث عنه..." oninput="renderTerms()"><button onclick="renderTerms()">بحث</button></div>
+<div class="tabs" id="termTabs">
+<button class="tab active" onclick="termTab('الكل',this)">الكل</button>
+<button class="tab" onclick="termTab('مدني',this)">مدني</button>
+<button class="tab" onclick="termTab('أسرة',this)">شؤون الأسرة</button>
+<button class="tab" onclick="termTab('تجاري',this)">تجاري</button>
+<button class="tab" onclick="termTab('جزائي',this)">جزائي</button>
+</div>
+<div id="termsList"></div>
+<p class="sub" style="margin-top:15px">الشروحات للتوعية العامة ولا تعوض استشارة مهني قانوني، وقد يختلف التطبيق حسب الحالة والنص القانوني.</p>
+</section>
+<section class="page" id="messages"><h1 class="page-title">الرسائل</h1><p class="page-desc">تواصل مباشرة مع المهنيين القانونيين.</p><div class="panel"><div class="profile-head" style="margin:0"><div class="pro-avatar" id="chatAvatar">أ</div><div><h3 id="chatName" style="margin:0 0 5px;color:var(--navy)">الأستاذ أحمد بن علي</h3><p id="chatJob">محامي معتمد لدى المحكمة العليا</p></div></div><div class="chat-box" id="chatMessages"><div class="bubble theirs">مرحبا بك، كيف يمكنني مساعدتك؟ <small style="display:block;opacity:.65">رسالة تجريبية</small></div></div><form class="chat-compose" onsubmit="sendMessage(event)"><input id="chatInput" placeholder="اكتب رسالتك..." required><button class="primary">إرسال</button></form><div class="field" style="margin-top:12px"><label>إرفاق وثيقة (PDF أو صورة)</label><input id="chatFiles" type="file" accept=".pdf,image/*" multiple onchange="handleChatFiles(this)"><div id="chatFileList"></div></div><p class="sub" style="margin:12px 0 0">المحادثة هنا تجريبية ولا تُرسل إلى مهني حقيقي.</p></div><div class="section-head"><h2>بدء محادثة</h2></div><div class="panel" id="messageContacts"></div></section>
+<section class="page" id="appointments"><h1 class="page-title">المواعيد</h1><p class="page-desc">قدّم طلب موعد وتابع حالة طلباتك مع المهنيين القانونيين.</p><div class="panel"><h3 style="margin-top:0;color:var(--navy)">طلب موعد جديد</h3><form id="appointmentForm" onsubmit="submitAppointment(event)"><div class="formgrid"><div class="field"><label>اسم المهني</label><select id="appointmentPro" required><option value="">اختر المهني</option><option>الأستاذ أحمد بن علي</option><option>الأستاذة فاطمة الزهراء</option><option>الأستاذ محمد أمين</option><option>الأستاذ كريم عمار</option></select></div><div class="field"><label>نوع الموعد</label><select id="appointmentType"><option>استشارة</option><option>متابعة ملف</option><option>موعد حضوري</option><option>موعد عن بُعد</option></select></div><div class="field"><label>التاريخ المقترح</label><input id="appointmentDate" type="date" required></div><div class="field"><label>الوقت</label><input id="appointmentTime" type="time" required></div><div class="field wide"><label>موضوع الطلب</label><textarea id="appointmentNote" placeholder="اشرح باختصار سبب طلب الموعد..."></textarea></div></div><button class="primary">إرسال طلب الموعد</button></form></div><div class="panel" style="margin-top:14px"><strong>تذكير بالمواعيد</strong><p class="sub">فعّل إشعارات المتصفح لتلقي تنبيه قبل الموعد عند بقاء التطبيق مفتوحاً أو عند إعادة فتحه.</p><button class="secondary" type="button" onclick="enableAppointmentNotifications()">تفعيل إشعارات المواعيد</button><span class="sub" id="reminderStatus" style="margin-inline-start:10px"></span></div><div class="section-head"><h2>طلباتي</h2><span class="sub">متابعة تجريبية</span></div><div class="panel" id="appointmentList"><div class="empty"><div class="big">▣</div><b>ما كاين حتى طلب موعد</b><p>الطلبات التي ترسلها تظهر هنا.</p></div></div></section>
+<section class="page" id="favorites"><h1 class="page-title">المفضلة</h1><p class="page-desc">المهنيون الذين احتفظت بهم للرجوع إليهم.</p><div id="favoritesList"></div></section>
+<section class="page" id="account">
+<h1 class="page-title">الحسابات</h1><p class="page-desc">اختار نوع الحساب المناسب ليك.</p>
+<div class="cards">
+<article class="pro" style="display:block"><div class="profile-head"><div class="pro-avatar">♙</div><div><h2>حساب مستخدم</h2><p>للمواطنين الباحثين عن خدمة قانونية</p></div></div><p class="sub">البحث عن المهنيين، طلب الاستشارات والمواعيد، حفظ المفضلة ومتابعة الرسائل.</p><button class="primary" onclick="go('user-account')">الدخول إلى حساب المستخدم</button></article>
+<article class="pro" style="display:block"><div class="profile-head"><div class="pro-avatar" style="background:#f7f1e7;color:#9b7847">⚖</div><div><h2>حساب مهني</h2><p>للمحامين والموثقين والمحضرين والخبراء</p></div></div><p class="sub">إنشاء ملف مهني، عرض التخصص والعنوان، واستقبال طلبات المواعيد والعملاء.</p><button class="primary" onclick="go('professional-account')">الدخول إلى الحساب المهني</button></article>
+</div></section>
+<section class="page" id="user-account">
+<button class="textbtn" onclick="go('account')">← رجوع</button><h1 class="page-title">حساب المستخدم</h1><p class="page-desc">مساحة المواطن لإدارة بياناته وطلباته.</p>
+<div class="panel"><div class="field"><label>الاسم الكامل</label><input placeholder="أدخل اسمك الكامل"></div><div class="field"><label>رقم الهاتف</label><input placeholder="05 XX XX XX XX"></div><div class="field"><label>البريد الإلكتروني</label><input type="email" placeholder="name@example.com"></div><div class="field"><label>كلمة المرور</label><input type="password" placeholder="كلمة المرور"></div><button class="primary" onclick="toast('التسجيل والحفظ غير مربوطين بعد')">إنشاء / حفظ حساب المستخدم</button></div>
+<div class="section-head"><h2>خدمات المستخدم</h2></div><div class="categories"><button class="cat" onclick="go('search')"><div class="ico">⌕</div><b>البحث عن مهني</b></button><button class="cat" onclick="go('appointments')"><div class="ico">▣</div><b>طلب موعد</b></button><button class="cat" onclick="go('favorites')"><div class="ico">♡</div><b>المفضلة</b></button><button class="cat" onclick="go('messages')"><div class="ico">✉</div><b>الرسائل</b></button></div>
+</section>
+<section class="page" id="professional-account">
+<button class="textbtn" onclick="go('account')">← رجوع</button><h1 class="page-title">الحساب المهني</h1><p class="page-desc">فضاء خاص بالمهنيين القانونيين لإدارة الملف المهني واستقبال طلبات العملاء.</p>
+<div class="panel"><form onsubmit="event.preventDefault();toast('تم حفظ البيانات بشكل تجريبي فقط')"><div class="formgrid">
+<div class="field"><label>الاسم واللقب</label><input required placeholder="الاسم الكامل"></div>
+<div class="field"><label>المهنة</label><select id="professionalJobSelect" required onchange="refreshSpecialtyOptions()"><option value="">اختر مهنتك</option><option>محامي</option><option>موثق</option><option>محضر قضائي</option><option>خبير</option></select></div>
+<div class="field" id="professionalSpecialtyField" style="display:none"><label>التخصص / مجال الخبرة</label><select id="professionalSpecialty"><option value="">اختر التخصص</option></select></div>
+<div class="field"><label>الولاية</label><select><option value="">اختر الولاية</option><option>الجزائر</option><option>وهران</option><option>البليدة</option><option>قسنطينة</option></select></div>
+<div class="field"><label>البلدية</label><input placeholder="البلدية"></div>
+<div class="field"><label>سنوات الخبرة</label><input type="number" min="0" placeholder="عدد السنوات"></div>
+<div class="field wide"><label>عنوان المكتب المهني</label><input placeholder="العنوان بالتفصيل"></div>
+<div class="field"><label>رقم الهاتف المهني</label><input placeholder="رقم الهاتف"></div>
+<div class="field"><label>البريد الإلكتروني</label><input type="email" placeholder="name@example.com"></div>
+<div class="field wide"><label>رقم الاعتماد / التسجيل المهني</label><input placeholder="للتحقق من الصفة المهنية"></div>
+<div class="field wide"><label>نبذة عن الخدمات</label><textarea placeholder="عرّف بخدماتك ومجالات تدخلك..."></textarea></div>
+<div class="field"><label>كلمة المرور</label><input type="password" placeholder="كلمة المرور"></div>
+<div class="field"><label>تأكيد كلمة المرور</label><input type="password" placeholder="أعد كتابة كلمة المرور"></div>
+</div><button class="primary">إنشاء / حفظ الحساب المهني</button></form></div>
+<div class="section-head"><h2>خدمات المهني</h2></div><div class="panel"><div class="library-item"><div class="docicon">▤</div><div class="grow"><strong>إدارة الملف المهني</strong><small>تحديث التخصص والعنوان والخدمات</small></div></div><div class="library-item"><div class="docicon">▣</div><div class="grow"><strong>طلبات المواعيد</strong><small>متابعة طلبات العملاء</small></div></div><div class="library-item"><div class="docicon">✉</div><div class="grow"><strong>رسائل العملاء</strong><small>التواصل مع المستخدمين</small></div></div></div>
+</section>
+
+<section class="page" id="questions">
+<h1 class="page-title">الأسئلة والاستفسارات القانونية</h1>
+<p class="page-desc">اكتب استفسارك وحدد المجال القانوني، لتجربة إرسال السؤال داخل النموذج.</p>
+<div class="panel"><form onsubmit="event.preventDefault();document.getElementById('questionPreview').innerHTML='<div class=&quot;request-row&quot;><div><strong>'+escapeText(document.getElementById('qTitle').value)+'</strong><small>'+escapeText(document.getElementById('qType').value)+' · تم تسجيل السؤال محلياً كتجربة</small></div><span class=&quot;status&quot;>جديد</span></div>'+document.getElementById('questionPreview').innerHTML;this.reset();toast('تمت إضافة سؤالك في النموذج التجريبي')">
+<div class="field"><label>عنوان الاستفسار</label><input id="qTitle" required placeholder="مثلاً: استفسار حول عقد إيجار"></div>
+<div class="field"><label>المجال القانوني</label><select id="qType"><option>القانون المدني</option><option>القانون التجاري</option><option>قانون الأسرة</option><option>القانون العقاري</option><option>قانون العمل</option><option>مجال آخر</option></select></div>
+<div class="field"><label>تفاصيل الاستفسار</label><textarea required placeholder="اكتب تفاصيل سؤالك..."></textarea></div>
+<button class="primary">إرسال الاستفسار</button></form></div>
+<div class="section-head"><h2>استفساراتي</h2><span class="sub">عرض تجريبي محلي</span></div><div class="panel" id="questionPreview"><p class="sub">الاستفسارات التي تضيفها ستظهر هنا أثناء استعمال الصفحة.</p></div>
+<p class="sub">تنبيه: هذه الخدمة لا تقدم جواباً قانونياً آلياً ولا تُرسل الاستفسار إلى مهني حقيقي.</p>
+</section>
+<section class="page" id="ads">
+<h1 class="page-title">الإعلانات القانونية</h1><p class="page-desc">فضاء تجريبي للإعلانات والإشعارات ذات الصلة بالخدمات القانونية.</p>
+<div class="panel"><div class="library-item"><div class="docicon">📢</div><div class="grow"><strong>إعلان توضيحي</strong><small>يمكن تخصيص هذا الفضاء لاحقاً لإعلانات المهنيين والفعاليات القانونية.</small></div><span class="status">مثال</span></div>
+<div class="library-item"><div class="docicon">▤</div><div class="grow"><strong>مواعيد وفعاليات</strong><small>إعلانات الندوات والملتقيات والتكوينات القانونية.</small></div><span class="status">مثال</span></div></div>
+</section>
+<section class="page" id="faq">
+<h1 class="page-title">الأسئلة الشائعة</h1><p class="page-desc">أجوبة مختصرة حول استعمال منصة وجهتك قانونية.</p>
+<div class="panel">
+<details open><summary>كيف نبحث عن مهني قانوني؟</summary><p class="sub">ادخل إلى قسم البحث، واختر المهنة والولاية أو الموقع الجغرافي، ثم استعرض النتائج.</p></details>
+<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+<details><summary>هل يمكنني حجز موعد؟</summary><p class="sub">نعم، من قسم المواعيد يمكنك اختيار المهني وتحديد التاريخ والساعة وإرسال طلب تجريبي.</p></details>
+<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+<details><summary>هل الرسائل والمواعيد حقيقية؟</summary><p class="sub">في هذا النموذج هي تجريبية فقط، ولا تُرسل إلى مهنيين حقيقيين.</p></details>
+<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+<details><summary>هل المكتبة القانونية رسمية ومحيّنة؟</summary><p class="sub">المحتوى الحالي توضيحي، ويجب ربط المكتبة بمصادر رسمية والتحقق من تحديث النصوص قبل الإطلاق.</p></details>
+</div></section>
+<section class="page" id="consultation">
+<h1 class="page-title">طلب استشارة قانونية</h1><p class="page-desc">أرسل طلباً أولياً وحدد المجال الذي تحتاج فيه إلى مساعدة قانونية.</p>
+<div class="panel"><form onsubmit="event.preventDefault();toast('تم تسجيل طلب الاستشارة تجريبياً');this.reset()">
+<div class="field"><label>الاسم الكامل</label><input required placeholder="اسمك الكامل"></div>
+<div class="field"><label>رقم الهاتف</label><input required type="tel" placeholder="رقم للتواصل"></div>
+<div class="field"><label>مجال الاستشارة</label><select><option>مدني</option><option>تجاري</option><option>أسرة</option><option>عقاري</option><option>عمل</option><option>مجال آخر</option></select></div>
+<div class="field"><label>تفاصيل مختصرة</label><textarea required placeholder="اشرح موضوع الاستشارة باختصار..."></textarea></div>
+<button class="primary">إرسال طلب الاستشارة</button></form></div>
+<p class="sub" style="margin-top:12px">طلب تجريبي فقط؛ لا يتم إرساله أو حفظه على خادم.</p>
+</section>
+
+<section class="page" id="support"><h1 class="page-title">الدعم والمساعدة</h1><p class="page-desc">راسل فريق وجهتك قانونية وسنساعدك.</p><div class="panel"><form onsubmit="event.preventDefault();toast('تم إرسال رسالتك التجريبية');this.reset()"><div class="field"><label>موضوع الرسالة</label><select><option>استفسار عام</option><option>مشكلة تقنية</option><option>اقتراح أو ملاحظة</option><option>تبليغ عن حساب</option></select></div><div class="field"><label>رسالتك</label><textarea required placeholder="اكتب رسالتك هنا..."></textarea></div><button class="primary">إرسال</button></form></div></section>
+<section class="page" id="login"><h1 class="page-title">تسجيل الدخول</h1><p class="page-desc">مرحبا بك من جديد في وجهتك قانونية.</p><div class="panel"><div class="field"><label>رقم الهاتف أو البريد الإلكتروني</label><input placeholder="أدخل بيانات الدخول"></div><div class="field"><label>كلمة المرور</label><input type="password" placeholder="كلمة المرور"></div><button class="primary" onclick="toast('تسجيل الدخول غير مربوط في النموذج التجريبي')">دخول</button><p class="sub" style="margin-top:15px">ليس لديك حساب؟ <button class="textbtn" onclick="toast('إنشاء الحساب يحتاج إلى ربط برمجي')">إنشاء حساب جديد</button></p></div></section>
+</main>
+<nav class="bottomnav">
+<button class="navitem active" data-page="home" onclick="go('home')"><span>⌂</span>الرئيسية</button>
+<button class="navitem" data-page="search" onclick="go('search')"><span>⌕</span>البحث</button>
+<button class="navitem" data-page="library" onclick="go('library')"><span>▤</span>المكتبة</button>
+<button class="navitem" data-page="appointments" onclick="go('appointments')"><span>▣</span>المواعيد</button>
+<button class="navitem" data-page="account" onclick="go('account')"><span>♙</span>حسابي</button>
+</nav><div class="toast" id="toast"></div></div>
+<script>
+const pros=[
+{id:1,name:'الأستاذ أحمد بن علي',job:'محامي معتمد لدى المحكمة العليا',category:'محامي',city:'الجزائر',specialty:'شؤون الأسرة',exp:'10 سنوات',initial:'أ',bio:'متابعة قضايا الطلاق والنفقة والحضانة والنزاعات الأسرية.'},
+{id:2,name:'الأستاذة فاطمة الزهراء',job:'موثق',category:'موثق',city:'وهران',specialty:'',exp:'8 سنوات',initial:'ف',bio:'تحرير العقود والمعاملات التوثيقية.'},
+{id:3,name:'الأستاذ محمد أمين',job:'محامي',category:'محامي',city:'البليدة',specialty:'العقارات',exp:'6 سنوات',initial:'م',bio:'متابعة قضايا الملكية والبيع والشراء والنزاعات العقارية.'},
+{id:4,name:'الأستاذ كريم عمار',job:'خبير',category:'خبير',city:'قسنطينة',specialty:'الخبرة المالية',exp:'12 سنة',initial:'ك',bio:'خبرة وتقييم في المجالات المالية.'}
+];
+let favorites=[],currentDoc='الكل',selected=pros[0];
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('active',n.dataset.page===id));if(id==='favorites')renderFavorites();if(id==='search')renderSearch();if(id==='dictionary')renderTerms();window.scrollTo({top:0,behavior:'smooth'})}
+function setCategory(c){go('search');document.getElementById('category').value=c;renderSearch()}
+function card(p){return `<article class="pro"><div class="pro-avatar">${p.initial}</div><div class="pro-info"><h3>${p.name}</h3><p>${tr(p.job)} · ${tr(p.city)}</p>${p.specialty?`<span class="tag">${tr(p.specialty)}</span>`:''}<div class="sub" style="margin-top:6px">${tr('الخبرة:')} ${tr(p.exp)}</div><div class="pro-actions"><button class="primary" onclick="openPro(${p.id})">${tr('عرض الملف')}</button><button class="secondary" onclick="toggleFav(${p.id})">${favorites.includes(p.id)?'♥ '+tr('محفوظ'):'♡ '+tr('المفضلة')}</button></div></div></article>`}
+const legalTerms=[
+['مدني','التقادم','مرور مدة زمنية يحددها القانون، وقد يترتب عليها اكتساب حق أو عدم سماع المطالبة به حسب الحالة.'],
+['مدني','التوكيل','تفويض شخص لشخص آخر للقيام بتصرفات أو أعمال قانونية نيابة عنه وفي حدود الصلاحيات المحددة.'],
+['مدني','العقد','اتفاق بين طرفين أو أكثر ينشئ حقوقاً والتزامات قانونية.'],
+['أسرة','الحضانة','رعاية الطفل والاهتمام بشؤونه وتربيته وفق الشروط والأحكام التي يحددها القانون.'],
+['أسرة','النفقة','ما يجب توفيره من احتياجات المعيشة لمن يستحقها وفقاً للقانون.'],
+['تجاري','السجل التجاري','القيد الذي يثبت ممارسة نشاط تجاري وفق الإجراءات القانونية المعمول بها.'],
+['تجاري','الشركة','اتفاق يساهم بموجبه شخصان أو أكثر في مشروع بهدف اقتسام النتائج وفق الشكل القانوني للشركة.'],
+['جزائي','قرينة البراءة','الأصل أن الشخص بريء إلى أن تثبت إدانته وفق الإجراءات القانونية.'],
+['جزائي','الشكوى','إبلاغ الجهة المختصة بوقائع يعتقد المبلّغ أنها تشكل جريمة، لطلب اتخاذ الإجراءات القانونية.'],
+['مدني','المسؤولية المدنية','التزام الشخص بالتعويض عن ضرر تسبب فيه للغير متى توفرت الشروط القانونية للمسؤولية.'],
+['مدني','الفسخ','إنهاء الرابطة التعاقدية وفق الحالات والشروط التي يحددها القانون أو الاتفاق.'],
+['مدني','الرهن','ضمان يُخصص لدين، وقد يرد على مال وفق الشروط والإجراءات القانونية.'],
+['مدني','الملكية','حق قانوني يخول صاحبه استعمال الشيء واستغلاله والتصرف فيه ضمن حدود القانون.'],
+['جزائي','الاستئناف','طريق من طرق الطعن يسمح بإعادة عرض الحكم على جهة قضائية أعلى وفق الآجال والشروط القانونية.'],
+['جزائي','التنفيذ','اتخاذ الإجراءات القانونية اللازمة لتنفيذ حكم أو سند تنفيذي.'],
+['تجاري','الإفلاس','نظام قانوني يعالج وضع التاجر أو الشركة عند التوقف عن دفع الديون وفق شروط وإجراءات محددة.'],
+['مدني','الوكالة','عقد يفوض بموجبه شخصٌ شخصاً آخر للقيام بتصرف قانوني أو أكثر نيابة عنه.']
+];
+let currentTermCategory='الكل';
+function renderTerms(){
+ const q=(document.getElementById('termQuery')?.value||'').trim().toLowerCase();
+ const arr=legalTerms.filter(t=>(currentTermCategory==='الكل'||t[0]===currentTermCategory)&&(!q||(t[1]+t[2]).toLowerCase().includes(q)));
+ document.getElementById('termsList').innerHTML=arr.map(t=>`<article class="panel" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><strong style="color:var(--navy)">${t[1]}</strong><span class="tag">${t[0]}</span></div><p style="line-height:1.8;margin:10px 0 0">${t[2]}</p></article>`).join('')||'<div class="panel empty">ما لقيناش هذا المصطلح. جرّب كلمة أخرى.</div>';
+}
+function termTab(cat,btn){currentTermCategory=cat;document.querySelectorAll('#termTabs .tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderTerms()}
+
+const translations={"fr": {"حلك القانوني في مكان واحد": "Vos services juridiques au même endroit", "منصتك للخدمات القانونية الرقمية": "Votre plateforme de services juridiques numériques", "تلقى المهني القانوني المناسب… بسهولة وثقة": "Trouvez le professionnel juridique qui vous convient, facilement et en toute confiance", "ابحث، اكتشف، وتواصل مع المهنيين القانونيين في ولايتك.": "Recherchez et contactez des professionnels du droit dans votre wilaya.", "ابدأ البحث　←": "Commencer la recherche　←", "ابحث حسب المهنة": "Rechercher par profession", "اختار التخصص المناسب": "Choisissez le domaine adapté", "محامون": "Avocats", "استشارة ودفاع قانوني": "Conseil et défense juridiques", "موثقون": "Notaires", "عقود وتوثيق": "Actes et authentification", "محضرون قضائيون": "Commissaires de justice", "تبليغ وتنفيذ": "Notification et exécution", "خبراء": "Experts", "خبرة في مختلف المجالات": "Expertise dans différents domaines", "مهنيون مقترحون": "Professionnels suggérés", "عرض الكل ←": "Tout afficher ←", "خدمات إضافية": "Services supplémentaires", "اكتشف خدمات وجهتك قانونية": "Découvrez nos services", "أسئلة واستفسارات": "Questions et demandes", "اطرح سؤالك القانوني": "Posez votre question juridique", "إعلانات قانونية": "Annonces juridiques", "إعلانات ومعلومات": "Annonces et informations", "الأسئلة الشائعة": "Questions fréquentes", "أجوبة سريعة": "Réponses rapides", "طلب استشارة": "Demander une consultation", "أرسل طلبك": "Envoyez votre demande", "قاموس المصطلحات": "Dictionnaire des termes", "ابحث عن معنى المصطلح": "Rechercher un terme", "البحث عن مهني": "Rechercher un professionnel", "حدد المهنة والموقع للوصول إلى المهني المناسب.": "Choisissez la profession et le lieu pour trouver le professionnel adapté.", "اكتب اسم المهني أو التخصص...": "Nom du professionnel ou spécialité...", "بحث": "Rechercher", "كل المهن": "Toutes les professions", "كل الولايات": "Toutes les wilayas", "كل التخصصات": "Toutes les spécialités", "شؤون الأسرة": "Droit de la famille", "العقارات": "Droit immobilier", "القانون التجاري": "Droit commercial", "القانون الجزائي": "Droit pénal", "القانون المدني": "Droit civil", "قانون العمل": "Droit du travail", "الخبرة المالية": "Expertise financière", "الخبرة الاقتصادية": "Expertise économique", "الخبرة العقارية": "Expertise immobilière", "الخبرة المحاسبية": "Expertise comptable", "الخبرة التقنية": "Expertise technique", "البحث حسب الموقع الجغرافي": "Recherche géographique", "اعثر على المهنيين الأقرب إلى موقعك": "Trouvez les professionnels les plus proches", "استخدم موقعي الحالي": "Utiliser ma position", "نتائج البحث": "Résultats de recherche", "الخبرة:": "Expérience :", "عرض الملف": "Voir le profil", "المفضلة": "Favoris", "محفوظ": "Enregistré", "التخصص:": "Spécialité :", "سنوات الخبرة:": "Années d’expérience :", "الولاية:": "Wilaya :", "نبذة مهنية:": "Présentation professionnelle :", "معلومات مهنية": "Informations professionnelles", "ملف مهني تجريبي": "Profil professionnel de démonstration", "رجوع للنتائج": "Retour aux résultats", "طلب موعد": "Demander un rendez-vous", "مراسلة": "Contacter", "المكتبة القانونية": "Bibliothèque juridique", "فضاء للاطلاع على النصوص والوثائق القانونية.": "Consultez les textes et documents juridiques.", "ابحث عن قانون أو موضوع...": "Rechercher une loi ou un sujet...", "الكل": "Tout", "قوانين": "Lois", "قرارات": "Décisions", "مراجع": "Références", "مقالات": "Articles", "قاموس المصطلحات القانونية": "Dictionnaire des termes juridiques", "ابحث عن معنى المصطلحات القانونية بشرح مبسط.": "Recherchez des termes juridiques avec des explications simples.", "اكتب المصطلح الذي تبحث عنه...": "Saisissez le terme recherché...", "مدني": "Civil", "أسرة": "Famille", "تجاري": "Commercial", "جزائي": "Pénal", "الرسائل": "Messages", "تواصل مباشرة مع المهنيين القانونيين.": "Communiquez directement avec les professionnels du droit.", "اكتب رسالتك...": "Écrivez votre message...", "إرسال": "Envoyer", "المواعيد": "Rendez-vous", "قدّم طلب موعد وتابع حالة طلباتك مع المهنيين القانونيين.": "Demandez un rendez-vous et suivez vos demandes.", "طلب موعد جديد": "Nouvelle demande de rendez-vous", "اسم المهني": "Nom du professionnel", "اختر المهني": "Choisissez un professionnel", "نوع الموعد": "Type de rendez-vous", "استشارة": "Consultation", "متابعة ملف": "Suivi de dossier", "موعد حضوري": "Rendez-vous en personne", "موعد عن بُعد": "Rendez-vous à distance", "التاريخ المقترح": "Date proposée", "الوقت": "Heure", "موضوع الطلب": "Objet de la demande", "اشرح باختصار سبب طلب الموعد...": "Expliquez brièvement le motif du rendez-vous...", "إرسال طلب الموعد": "Envoyer la demande de rendez-vous", "طلباتي": "Mes demandes", "حسابي": "Mon compte", "الحسابات": "Comptes", "اختار نوع الحساب المناسب ليك.": "Choisissez le type de compte qui vous convient.", "حساب مستخدم": "Compte utilisateur", "للمواطنين الباحثين عن خدمة قانونية": "Pour les citoyens recherchant un service juridique", "حساب مهني": "Compte professionnel", "للمحامين والموثقين والمحضرين والخبراء": "Pour les avocats, notaires, commissaires de justice et experts", "الدخول إلى حساب المستخدم": "Accéder au compte utilisateur", "الدخول إلى الحساب المهني": "Accéder au compte professionnel", "الاسم الكامل": "Nom complet", "رقم الهاتف": "Téléphone", "البريد الإلكتروني": "Adresse e-mail", "كلمة المرور": "Mot de passe", "المهنة": "Profession", "اختر مهنتك": "Choisissez votre profession", "التخصص / مجال الخبرة": "Spécialité / domaine d’expertise", "اختر التخصص": "Choisissez une spécialité", "الولاية": "Wilaya", "اختر الولاية": "Choisissez une wilaya", "البلدية": "Commune", "سنوات الخبرة": "Années d’expérience", "عنوان المكتب المهني": "Adresse du cabinet", "رقم الهاتف المهني": "Téléphone professionnel", "رقم الاعتماد / التسجيل المهني": "Numéro d’agrément / inscription professionnelle", "نبذة عن الخدمات": "Présentation des services", "عرّف بخدماتك ومجالات تدخلك...": "Présentez vos services et domaines d’intervention...", "تأكيد كلمة المرور": "Confirmer le mot de passe", "إنشاء / حفظ الحساب المهني": "Créer / enregistrer le compte professionnel", "إنشاء / حفظ حساب المستخدم": "Créer / enregistrer le compte utilisateur", "الدعم والمساعدة": "Assistance et aide", "الرئيسية": "Accueil", "البحث": "Recherche", "المكتبة": "Bibliothèque", "ما لقيناش نتائج مطابقة": "Aucun résultat correspondant", "جرّب تبدّل كلمات البحث أو الفلاتر.": "Essayez de modifier les mots-clés ou les filtres.", "ما لقيناش هذا المصطلح. جرّب كلمة أخرى.": "Terme introuvable. Essayez un autre mot.", "لا توجد إشعارات جديدة": "Aucune nouvelle notification", "لا توجد نتائج": "Aucun résultat", "ملاحظة: الوثائق المعروضة هنا أمثلة توضيحية، ويجب ربط المكتبة بمصادر رسمية قبل إطلاق التطبيق.": "Remarque : les documents affichés sont des exemples. La bibliothèque doit être reliée à des sources officielles avant le lancement.", "المحادثة هنا تجريبية ولا تُرسل إلى مهني حقيقي.": "Cette conversation est une démonstration et n’est pas envoyée à un vrai professionnel.", "الشروحات للتوعية العامة ولا تعوض استشارة مهني قانوني، وقد يختلف التطبيق حسب الحالة والنص القانوني.": "Ces explications sont informatives et ne remplacent pas l’avis d’un professionnel du droit."}, "en": {"حلك القانوني في مكان واحد": "Your legal services in one place", "منصتك للخدمات القانونية الرقمية": "Your digital legal services platform", "تلقى المهني القانوني المناسب… بسهولة وثقة": "Find the right legal professional, easily and confidently", "ابحث، اكتشف، وتواصل مع المهنيين القانونيين في ولايتك.": "Search, discover, and contact legal professionals in your wilaya.", "ابدأ البحث　←": "Start searching　←", "ابحث حسب المهنة": "Search by profession", "اختار التخصص المناسب": "Choose the right field", "محامون": "Lawyers", "استشارة ودفاع قانوني": "Legal advice and representation", "موثقون": "Notaries", "عقود وتوثيق": "Contracts and authentication", "محضرون قضائيون": "Judicial officers", "تبليغ وتنفيذ": "Service and enforcement", "خبراء": "Experts", "خبرة في مختلف المجالات": "Expertise in various fields", "مهنيون مقترحون": "Suggested professionals", "عرض الكل ←": "View all ←", "خدمات إضافية": "Additional services", "اكتشف خدمات وجهتك قانونية": "Explore our services", "أسئلة واستفسارات": "Questions and inquiries", "اطرح سؤالك القانوني": "Ask your legal question", "إعلانات قانونية": "Legal announcements", "إعلانات ومعلومات": "Announcements and information", "الأسئلة الشائعة": "Frequently asked questions", "أجوبة سريعة": "Quick answers", "طلب استشارة": "Request a consultation", "أرسل طلبك": "Send your request", "قاموس المصطلحات": "Legal dictionary", "ابحث عن معنى المصطلح": "Look up a legal term", "البحث عن مهني": "Find a professional", "حدد المهنة والموقع للوصول إلى المهني المناسب.": "Choose a profession and location to find the right professional.", "اكتب اسم المهني أو التخصص...": "Enter a professional name or specialty...", "بحث": "Search", "كل المهن": "All professions", "كل الولايات": "All wilayas", "كل التخصصات": "All specialties", "شؤون الأسرة": "Family law", "العقارات": "Real estate law", "القانون التجاري": "Commercial law", "القانون الجزائي": "Criminal law", "القانون المدني": "Civil law", "قانون العمل": "Labor law", "الخبرة المالية": "Financial expertise", "الخبرة الاقتصادية": "Economic expertise", "الخبرة العقارية": "Real estate expertise", "الخبرة المحاسبية": "Accounting expertise", "الخبرة التقنية": "Technical expertise", "البحث حسب الموقع الجغرافي": "Location-based search", "اعثر على المهنيين الأقرب إلى موقعك": "Find professionals closest to you", "استخدم موقعي الحالي": "Use my current location", "نتائج البحث": "Search results", "الخبرة:": "Experience:", "عرض الملف": "View profile", "المفضلة": "Favorites", "محفوظ": "Saved", "التخصص:": "Specialty:", "سنوات الخبرة:": "Years of experience:", "الولاية:": "Wilaya:", "نبذة مهنية:": "Professional bio:", "معلومات مهنية": "Professional information", "ملف مهني تجريبي": "Demo professional profile", "رجوع للنتائج": "Back to results", "طلب موعد": "Request appointment", "مراسلة": "Message", "المكتبة القانونية": "Legal library", "فضاء للاطلاع على النصوص والوثائق القانونية.": "Browse legal texts and documents.", "ابحث عن قانون أو موضوع...": "Search for a law or topic...", "الكل": "All", "قوانين": "Laws", "قرارات": "Decisions", "مراجع": "References", "مقالات": "Articles", "قاموس المصطلحات القانونية": "Legal terms dictionary", "ابحث عن معنى المصطلحات القانونية بشرح مبسط.": "Search legal terms with simple explanations.", "اكتب المصطلح الذي تبحث عنه...": "Enter the term you are looking for...", "مدني": "Civil", "أسرة": "Family", "تجاري": "Commercial", "جزائي": "Criminal", "الرسائل": "Messages", "تواصل مباشرة مع المهنيين القانونيين.": "Contact legal professionals directly.", "اكتب رسالتك...": "Write your message...", "إرسال": "Send", "المواعيد": "Appointments", "قدّم طلب موعد وتابع حالة طلباتك مع المهنيين القانونيين.": "Request an appointment and track its status.", "طلب موعد جديد": "New appointment request", "اسم المهني": "Professional name", "اختر المهني": "Choose a professional", "نوع الموعد": "Appointment type", "استشارة": "Consultation", "متابعة ملف": "Case follow-up", "موعد حضوري": "In-person appointment", "موعد عن بُعد": "Remote appointment", "التاريخ المقترح": "Proposed date", "الوقت": "Time", "موضوع الطلب": "Request subject", "اشرح باختصار سبب طلب الموعد...": "Briefly explain the reason for your appointment...", "إرسال طلب الموعد": "Send appointment request", "طلباتي": "My requests", "حسابي": "My account", "الحسابات": "Accounts", "اختار نوع الحساب المناسب ليك.": "Choose the account type that suits you.", "حساب مستخدم": "User account", "للمواطنين الباحثين عن خدمة قانونية": "For citizens seeking legal services", "حساب مهني": "Professional account", "للمحامين والموثقين والمحضرين والخبراء": "For lawyers, notaries, judicial officers, and experts", "الدخول إلى حساب المستخدم": "Open user account", "الدخول إلى الحساب المهني": "Open professional account", "الاسم الكامل": "Full name", "رقم الهاتف": "Phone number", "البريد الإلكتروني": "Email address", "كلمة المرور": "Password", "المهنة": "Profession", "اختر مهنتك": "Choose your profession", "التخصص / مجال الخبرة": "Specialty / expertise area", "اختر التخصص": "Choose a specialty", "الولاية": "Wilaya", "اختر الولاية": "Choose a wilaya", "البلدية": "Municipality", "سنوات الخبرة": "Years of experience", "عنوان المكتب المهني": "Office address", "رقم الهاتف المهني": "Professional phone number", "رقم الاعتماد / التسجيل المهني": "License / professional registration number", "نبذة عن الخدمات": "About your services", "عرّف بخدماتك ومجالات تدخلك...": "Describe your services and areas of practice...", "تأكيد كلمة المرور": "Confirm password", "إنشاء / حفظ الحساب المهني": "Create / save professional account", "إنشاء / حفظ حساب المستخدم": "Create / save user account", "الدعم والمساعدة": "Help and support", "الرئيسية": "Home", "البحث": "Search", "المكتبة": "Library", "ما لقيناش نتائج مطابقة": "No matching results found", "جرّب تبدّل كلمات البحث أو الفلاتر.": "Try changing your search terms or filters.", "ما لقيناش هذا المصطلح. جرّب كلمة أخرى.": "Term not found. Try another word.", "لا توجد إشعارات جديدة": "No new notifications", "لا توجد نتائج": "No results", "ملاحظة: الوثائق المعروضة هنا أمثلة توضيحية، ويجب ربط المكتبة بمصادر رسمية قبل إطلاق التطبيق.": "Note: displayed documents are examples. Connect the library to official sources before launch.", "المحادثة هنا تجريبية ولا تُرسل إلى مهني حقيقي.": "This chat is a demo and is not sent to a real professional.", "الشروحات للتوعية العامة ولا تعوض استشارة مهني قانوني، وقد يختلف التطبيق حسب الحالة والنص القانوني.": "These explanations are for general awareness and do not replace legal advice."}};
+let currentLanguage='ar';
+const specialtyOptions={محامي:['شؤون الأسرة','العقارات','القانون التجاري','القانون الجزائي','القانون المدني','قانون العمل'],خبير:['الخبرة المالية','الخبرة الاقتصادية','الخبرة العقارية','الخبرة المحاسبية','الخبرة التقنية']};
+function tr(value){return (translations[currentLanguage]||{})[value]||value}
+const originalTextNodes=new WeakMap();
+function translateDom(){
+ const dict=translations[currentLanguage]||{};
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;
+ while((node=walker.nextNode())){
+  if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);
+  const original=originalTextNodes.get(node),key=original.trim();
+  node.nodeValue=dict[key]?original.replace(key,dict[key]):original;
+ }
+ document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>['placeholder','aria-label','title'].forEach(a=>{const v=el.getAttribute(a);if(v&&dict[v])el.setAttribute(a,dict[v]);}));
+ document.documentElement.lang=currentLanguage;document.documentElement.dir=currentLanguage==='ar'?'rtl':'ltr';
+}
+function refreshSpecialtyOptions(){
+ const profession=document.getElementById('professionalJobSelect')?.value||'';
+ const field=document.getElementById('professionalSpecialtyField'),select=document.getElementById('professionalSpecialty');
+ if(!field||!select)return;
+ const opts=specialtyOptions[profession]||[];
+ field.style.display=opts.length?'flex':'none';
+ select.innerHTML='<option value="">'+tr('اختر التخصص')+'</option>'+opts.map(x=>`<option value="${x}">${tr(x)}</option>`).join('');
+}
+function changeLanguage(lang){
+ currentLanguage=['ar','fr','en'].includes(lang)?lang:'ar';
+ translateDom();refreshSpecialtyOptions();
+ 
+// --- النسخة المطوّرة: حفظ محلي، مرفقات، تقييمات وتذكيرات ---
+function readStore(key,fallback){try{return JSON.parse(localStorage.getItem('wq_'+key))??fallback}catch(e){return fallback}}
+function writeStore(key,value){try{localStorage.setItem('wq_'+key,JSON.stringify(value))}catch(e){toast('تعذر الحفظ في هذا المتصفح')}}
+favorites=readStore('favorites',favorites);
+appointmentRequests=readStore('appointments',appointmentRequests);
+let chatHistory=readStore('chatHistory',{});
+let professionalReviews=readStore('reviews',{});
+let pendingChatFiles=[];
+function enableAppointmentNotifications(){
+ if(!('Notification' in window)){document.getElementById('reminderStatus').textContent='المتصفح لا يدعم الإشعارات';return}
+ Notification.requestPermission().then(v=>{document.getElementById('reminderStatus').textContent=v==='granted'?'تم تفعيل الإشعارات':'لم يتم منح الإذن';if(v==='granted')notifyUpcomingAppointments()});
+}
+function notifyUpcomingAppointments(){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ const now=Date.now();
+ appointmentRequests.forEach(a=>{
+  if(a.reminded)return;
+  const at=new Date(a.date+'T'+a.time).getTime(),delta=at-now;
+  if(delta>0&&delta<=24*60*60*1000){
+   new Notification('تذكير بموعدك القانوني',{body:a.pro+' — '+a.date+' على الساعة '+a.time});
+   a.reminded=true;
+  }
+ });
+ writeStore('appointments',appointmentRequests);
+}
+function scheduleReminderCheck(){notifyUpcomingAppointments();setInterval(notifyUpcomingAppointments,60000)}
+function renderAppointments(){
+ const el=document.getElementById('appointmentList');
+ if(!appointmentRequests.length){el.innerHTML='<div class="empty"><div class="big">▣</div><b>ما كاين حتى طلب موعد</b><p>الطلبات التي ترسلها تظهر هنا.</p></div>';return}
+ el.innerHTML=appointmentRequests.map((a,i)=>`<div class="request-row"><div><strong>${escapeText(a.pro)}</strong><small>${escapeText(a.type)} · ${escapeText(a.date)} · ${escapeText(a.time)}${a.note?' · '+escapeText(a.note):''}</small></div><span class="status">${escapeText(a.status||'في انتظار الرد')}</span></div>`).join('');
+}
+const oldSubmitAppointment=submitAppointment;
+submitAppointment=function(e){
+ e.preventDefault();
+ const pro=document.getElementById('appointmentPro').value,date=document.getElementById('appointmentDate').value,time=document.getElementById('appointmentTime').value,type=document.getElementById('appointmentType').value,note=document.getElementById('appointmentNote').value;
+ if(new Date(date+'T'+time)<=new Date()){toast('اختاري تاريخاً ووقتاً في المستقبل');return}
+ appointmentRequests.unshift({pro,date,time,type,note,status:'في انتظار الرد',reminded:false});
+ writeStore('appointments',appointmentRequests);renderAppointments();e.target.reset();toast('تم حفظ طلب الموعد محلياً');
+ if('Notification'in window&&Notification.permission==='granted')notifyUpcomingAppointments();
+};
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];writeStore('favorites',favorites);renderSearch();renderHome();renderFavorites();toast(favorites.includes(id)?'أضيف إلى المفضلة':'تحذف من المفضلة')}
+function startChat(id){
+ activeChat=pros.find(p=>p.id===id)||pros[0];
+ document.getElementById('chatAvatar').textContent=activeChat.initial;document.getElementById('chatName').textContent=activeChat.name;document.getElementById('chatJob').textContent=activeChat.job;
+ const history=chatHistory[activeChat.id]||[];
+ document.getElementById('chatMessages').innerHTML='<div class="bubble theirs">مرحبا بك، كيف يمكنني مساعدتك؟ <small style="display:block;opacity:.65">رسالة تجريبية</small></div>'+history.map(m=>`<div class="bubble ${m.kind==='file'?'mine':'mine'}">${m.kind==='file'?'📎 '+escapeText(m.text):escapeText(m.text)}</div>`).join('');
+ pendingChatFiles=[];document.getElementById('chatFileList').innerHTML='';go('messages');
+}
+function handleChatFiles(input){
+ pendingChatFiles=Array.from(input.files||[]);
+ document.getElementById('chatFileList').innerHTML=pendingChatFiles.map(f=>`<span class="file-chip">📎 ${escapeText(f.name)} (${Math.ceil(f.size/1024)} KB)</span>`).join('');
+}
+function sendMessage(e){
+ e.preventDefault();const input=document.getElementById('chatInput'),value=input.value.trim(),box=document.getElementById('chatMessages');
+ if(value){box.insertAdjacentHTML('beforeend',`<div class="bubble mine">${escapeText(value)}</div>`);(chatHistory[activeChat.id]??=[]).push({kind:'text',text:value});input.value=''}
+ pendingChatFiles.forEach(f=>{box.insertAdjacentHTML('beforeend',`<div class="bubble mine">📎 ${escapeText(f.name)} <small>مرفق تجريبي — لم يتم رفعه إلى خادم</small></div>`);(chatHistory[activeChat.id]??=[]).push({kind:'file',text:f.name})});
+ writeStore('chatHistory',chatHistory);pendingChatFiles=[];document.getElementById('chatFiles').value='';document.getElementById('chatFileList').innerHTML='';box.scrollTop=box.scrollHeight;
+}
+const previousOpenPro=openPro;
+openPro=function(id){
+ previousOpenPro(id);
+ const p=pros.find(x=>x.id===id),reviews=professionalReviews[id]||[];
+ const target=document.getElementById('professionalContent');
+ const avg=reviews.length?(reviews.reduce((a,r)=>a+r.stars,0)/reviews.length).toFixed(1):'—';
+ target.insertAdjacentHTML('beforeend',`<div class="panel" style="margin-top:14px"><div class="section-head"><h2>التقييمات والآراء</h2><span class="tag">⭐ ${avg} (${reviews.length})</span></div><div id="reviewsForPro">${reviews.map(r=>`<div class="review-card"><div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><p style="margin:5px 0">${escapeText(r.comment)}</p><small class="sub">${escapeText(r.date)}</small></div>`).join('')||'<p class="sub">لا توجد تقييمات بعد. كوني أول من يقيّم هذا المهني.</p>'}</div><form onsubmit="submitReview(event,${id})"><div class="formgrid"><div class="field"><label>التقييم من 1 إلى 5</label><select id="reviewStars" required><option value="">اختاري التقييم</option><option value="5">5 - ممتاز</option><option value="4">4 - جيد جداً</option><option value="3">3 - جيد</option><option value="2">2 - مقبول</option><option value="1">1 - ضعيف</option></select></div><div class="field"><label>رأيك</label><input id="reviewComment" required maxlength="300" placeholder="اكتبي تجربتك باختصار"></div></div><button class="secondary">إرسال التقييم</button></form><p class="sub">التقييمات محلية وتجريبية حالياً، ويجب اعتماد نظام حسابات لمنع التقييمات الوهمية قبل الإطلاق.</p></div>`);
+};
+function submitReview(e,id){
+ e.preventDefault();const stars=Number(document.getElementById('reviewStars').value),comment=document.getElementById('reviewComment').value.trim();
+ if(!stars||!comment)return;(professionalReviews[id]??=[]).unshift({stars,comment,date:new Date().toLocaleDateString('ar-DZ')});writeStore('reviews',professionalReviews);openPro(id);toast('تم حفظ تقييمك محلياً');
+}
+function renderSearch(){
+ let q=(document.getElementById('query').value||'').trim().toLowerCase(),c=document.getElementById('category').value,w=document.getElementById('wilaya').value,sp=document.getElementById('lawSpecialty')?.value||'';
+ let arr=pros.filter(p=>(!c||p.category===c)&&(!w||p.city===w)&&(!sp||p.specialty===sp)&&(!q||(p.name+p.job+p.city+p.specialty+p.exp).toLowerCase().includes(q)));
+ document.getElementById('searchResults').innerHTML=arr.length?arr.map(card).join(''):'<div class="panel empty" style="grid-column:1/-1"><div class="big">⌕</div><b>ما لقيناش نتائج مطابقة</b><p>جرّب تبدّل كلمات البحث أو الفلاتر.</p></div>';
+ document.getElementById('resultCount').textContent=arr.length+(currentLanguage==='fr'?' résultats':currentLanguage==='en'?' results':' نتائج');
+}
+function updateAppointmentOptions(){
+ const sel=document.getElementById('appointmentPro');if(!sel)return;
+ sel.innerHTML='<option value="">اختر المهني</option>'+pros.map(p=>`<option>${escapeText(p.name)}</option>`).join('');
+ const date=document.getElementById('appointmentDate');if(date)date.min=new Date().toISOString().slice(0,10);
+}
+updateAppointmentOptions();renderAppointments();renderFavorites();scheduleReminderCheck();
+
+renderHome();renderSearch();renderDocs();renderMessageContacts();renderTerms();refreshSpecialtyOptions();
+ const labels={ar:'تم اختيار العربية',fr:'Langue choisie : français',en:'Language selected: English'};
+ toast(labels[currentLanguage]);
+}
+function renderHome(){document.getElementById('homePros').innerHTML=pros.slice(0,2).map(card).join('')}
+let userCoords=null;
+function useMyLocation(){
+ const status=document.getElementById('locationStatus');
+ if(!navigator.geolocation){status.textContent='المتصفح لا يدعم تحديد الموقع';return}
+ status.textContent='جارٍ تحديد موقعك...';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  userCoords={lat:pos.coords.latitude,lon:pos.coords.longitude};
+  status.textContent='تم تحديد موقعك بنجاح. ربط المسافات الدقيقة بالمهنيين يحتاج بيانات مواقعهم.';
+  toast('تم تحديد موقعك');
+ },()=>{status.textContent='تعذر تحديد الموقع. فعّل إذن الموقع أو اختر الولاية يدوياً.';toast('لم نتمكن من الوصول إلى موقعك')},{enableHighAccuracy:true,timeout:10000});
+}
+function renderSearch(){let q=(document.getElementById('query').value||'').trim(),c=document.getElementById('category').value,w=document.getElementById('wilaya').value,sp=document.getElementById('lawSpecialty')?.value||'';let arr=pros.filter(p=>(!c||p.category===c)&&(!w||p.city===w)&&(!sp||p.specialty===sp)&&(!q||(p.name+p.job+p.city+p.specialty+p.exp).includes(q)));document.getElementById('searchResults').innerHTML=arr.length?arr.map(card).join(''):'<div class="panel empty" style="grid-column:1/-1"><div class="big">⌕</div><b>ما لقيناش نتائج مطابقة</b><p>جرّب تبدّل كلمات البحث أو الفلاتر.</p></div>';document.getElementById('resultCount').textContent=arr.length+(currentLanguage==='fr'?' résultats':currentLanguage==='en'?' results':' نتائج')}
+function openPro(id){selected=pros.find(p=>p.id===id);document.getElementById('professionalContent').innerHTML=`<div class="profile-head" style="margin-top:18px"><div class="pro-avatar">${selected.initial}</div><div><h2>${selected.name}</h2><p>${selected.job} · ${selected.city}</p><span class="tag">ملف مهني تجريبي</span></div></div><div class="panel"><div class="section-head"><h2>معلومات مهنية</h2></div>${selected.specialty?`<p><b>${tr('التخصص:')}</b> ${tr(selected.specialty)}</p>`:''}<p><b>${tr('سنوات الخبرة:')}</b> ${tr(selected.exp)}</p><p><b>${tr('الولاية:')}</b> ${tr(selected.city)}</p><p><b>${tr('نبذة مهنية:')}</b> ${selected.bio||'معلومات مهنية إضافية.'}</p><p class="sub">هذه بيانات افتراضية لأغراض عرض النموذج فقط.</p><div class="pro-actions"><button class="primary" onclick="go('appointments')">طلب موعد</button><button class="secondary" onclick="startChat(${selected.id})">مراسلة</button><button class="secondary" onclick="toggleFav(${selected.id})">♡ المفضلة</button></div></div>`;go('professional');translateDom()}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];renderSearch();renderHome();renderFavorites();toast(favorites.includes(id)?'أضيف إلى المفضلة':'تحذف من المفضلة')}
+function renderFavorites(){let arr=pros.filter(p=>favorites.includes(p.id));document.getElementById('favoritesList').innerHTML=arr.length?`<div class="cards">${arr.map(card).join('')}</div>`:'<div class="panel empty"><div class="big">♡</div><b>قائمة المفضلة فارغة</b><p>أضف المهنيين المفضلين لتلقاهم هنا.</p><button class="primary" onclick="go(\'search\')">البحث عن مهنيين</button></div>'}
+const docs=[['قوانين','القوانين والتشريعات','نصوص قانونية مرتبة حسب الموضوع والتاريخ','▤'],['قرارات','قرارات المحاكم','قرارات وأحكام قضائية للاطلاع والبحث','⚖'],['مراجع','النشرات القانونية','نشرات ومراجع قانونية مساعدة','▧'],['مقالات','مقالات قانونية','مقالات مبسطة حول مواضيع قانونية مختلفة','✎']];
+function renderDocs(){let q=(document.getElementById('docQuery')?.value||'').toLowerCase();let a=docs.filter(d=>(currentDoc==='الكل'||d[0]===currentDoc)&&d.join(' ').toLowerCase().includes(q));document.getElementById('docs').innerHTML=a.map(d=>`<div class="library-item"><div class="docicon">${d[3]}</div><div class="grow"><strong>${d[1]}</strong><small>${d[2]}</small></div><button class="secondary" onclick="toast('سيتم ربط الوثائق بالمصادر الرسمية')">عرض</button></div>`).join('')||'<div class="empty">لا توجد نتائج</div>'}
+let currentLibraryTermCategory='الكل';
+function openLibraryTerms(){go('library');const btn=document.querySelector('#libraryTabs .tab:nth-child(2)');if(btn)libraryTab('terms',btn);}
+function libraryTab(which,btn){document.querySelectorAll('#libraryTabs .tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById('libraryDocs').style.display=which==='docs'?'block':'none';document.getElementById('libraryTerms').style.display=which==='terms'?'block':'none';if(which==='terms')renderLibraryTerms();}
+function renderLibraryTerms(){const q=(document.getElementById('libraryTermQuery')?.value||'').trim().toLowerCase();const arr=legalTerms.filter(t=>(currentLibraryTermCategory==='الكل'||t[0]===currentLibraryTermCategory)&&(!q||(t[1]+t[2]).toLowerCase().includes(q)));document.getElementById('libraryTermsList').innerHTML=arr.map(t=>`<article class=\"panel\" style=\"margin-top:12px\"><div style=\"display:flex;justify-content:space-between;gap:10px;align-items:center\"><strong style=\"color:var(--navy)\">${t[1]}</strong><span class=\"tag\">${t[0]}</span></div><p style=\"line-height:1.8;margin:10px 0 0\">${t[2]}</p></article>`).join('')||'<div class=\"panel empty\">ما لقيناش هذا المصطلح. جرّب كلمة أخرى.</div>';}
+function libraryTermTab(cat,btn){currentLibraryTermCategory=cat;document.querySelectorAll('#libraryTermTabs .tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderLibraryTerms();}
+function filterDocs(){renderDocs()}function docTab(t,b){currentDoc=t;document.querySelectorAll('#docTypeTabs .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderDocs()}
+
+let appointmentRequests=[];
+let activeChat=pros[0];
+function submitAppointment(e){
+ e.preventDefault();
+ const pro=document.getElementById('appointmentPro').value;
+ const date=document.getElementById('appointmentDate').value;
+ const time=document.getElementById('appointmentTime').value;
+ const type=document.getElementById('appointmentType').value;
+ const note=document.getElementById('appointmentNote').value;
+ appointmentRequests.unshift({pro,date,time,type,note,status:'في انتظار الرد'});
+ renderAppointments();
+ e.target.reset();
+ toast('تم تسجيل طلب الموعد بشكل تجريبي');
+}
+function renderAppointments(){
+ const el=document.getElementById('appointmentList');
+ if(!appointmentRequests.length){el.innerHTML='<div class="empty"><div class="big">▣</div><b>ما كاين حتى طلب موعد</b><p>الطلبات التي ترسلها تظهر هنا.</p></div>';return}
+ el.innerHTML=appointmentRequests.map(a=>`<div class="request-row"><div><strong>${a.pro}</strong><small>${a.type} · ${a.date} · ${a.time}${a.note?' · '+a.note:''}</small></div><span class="status">${a.status}</span></div>`).join('');
+}
+function startChat(id){
+ activeChat=pros.find(p=>p.id===id)||pros[0];
+ document.getElementById('chatAvatar').textContent=activeChat.initial;
+ document.getElementById('chatName').textContent=activeChat.name;
+ document.getElementById('chatJob').textContent=activeChat.job;
+ document.getElementById('chatMessages').innerHTML='<div class="bubble theirs">مرحبا بك، كيف يمكنني مساعدتك؟ <small style="display:block;opacity:.65">رسالة تجريبية</small></div>';
+ go('messages');
+}
+function sendMessage(e){
+ e.preventDefault();
+ const input=document.getElementById('chatInput'), value=input.value.trim();
+ if(!value)return;
+ const box=document.getElementById('chatMessages');
+ box.insertAdjacentHTML('beforeend',`<div class="bubble mine">${escapeText(value)}</div>`);
+ input.value='';box.scrollTop=box.scrollHeight;
+}
+function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderMessageContacts(){
+ document.getElementById('messageContacts').innerHTML=pros.map(p=>`<div class="request-row"><div><strong>${p.name}</strong><small>${p.job} · ${p.city}</small></div><button class="secondary" onclick="startChat(${p.id})">مراسلة</button></div>`).join('');
+}
+
+
+// --- النسخة المطوّرة: حفظ محلي، مرفقات، تقييمات وتذكيرات ---
+function readStore(key,fallback){try{return JSON.parse(localStorage.getItem('wq_'+key))??fallback}catch(e){return fallback}}
+function writeStore(key,value){try{localStorage.setItem('wq_'+key,JSON.stringify(value))}catch(e){toast('تعذر الحفظ في هذا المتصفح')}}
+favorites=readStore('favorites',favorites);
+appointmentRequests=readStore('appointments',appointmentRequests);
+let chatHistory=readStore('chatHistory',{});
+let professionalReviews=readStore('reviews',{});
+let pendingChatFiles=[];
+function enableAppointmentNotifications(){
+ if(!('Notification' in window)){document.getElementById('reminderStatus').textContent='المتصفح لا يدعم الإشعارات';return}
+ Notification.requestPermission().then(v=>{document.getElementById('reminderStatus').textContent=v==='granted'?'تم تفعيل الإشعارات':'لم يتم منح الإذن';if(v==='granted')notifyUpcomingAppointments()});
+}
+function notifyUpcomingAppointments(){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ const now=Date.now();
+ appointmentRequests.forEach(a=>{
+  if(a.reminded)return;
+  const at=new Date(a.date+'T'+a.time).getTime(),delta=at-now;
+  if(delta>0&&delta<=24*60*60*1000){
+   new Notification('تذكير بموعدك القانوني',{body:a.pro+' — '+a.date+' على الساعة '+a.time});
+   a.reminded=true;
+  }
+ });
+ writeStore('appointments',appointmentRequests);
+}
+function scheduleReminderCheck(){notifyUpcomingAppointments();setInterval(notifyUpcomingAppointments,60000)}
+function renderAppointments(){
+ const el=document.getElementById('appointmentList');
+ if(!appointmentRequests.length){el.innerHTML='<div class="empty"><div class="big">▣</div><b>ما كاين حتى طلب موعد</b><p>الطلبات التي ترسلها تظهر هنا.</p></div>';return}
+ el.innerHTML=appointmentRequests.map((a,i)=>`<div class="request-row"><div><strong>${escapeText(a.pro)}</strong><small>${escapeText(a.type)} · ${escapeText(a.date)} · ${escapeText(a.time)}${a.note?' · '+escapeText(a.note):''}</small></div><span class="status">${escapeText(a.status||'في انتظار الرد')}</span></div>`).join('');
+}
+const oldSubmitAppointment=submitAppointment;
+submitAppointment=function(e){
+ e.preventDefault();
+ const pro=document.getElementById('appointmentPro').value,date=document.getElementById('appointmentDate').value,time=document.getElementById('appointmentTime').value,type=document.getElementById('appointmentType').value,note=document.getElementById('appointmentNote').value;
+ if(new Date(date+'T'+time)<=new Date()){toast('اختاري تاريخاً ووقتاً في المستقبل');return}
+ appointmentRequests.unshift({pro,date,time,type,note,status:'في انتظار الرد',reminded:false});
+ writeStore('appointments',appointmentRequests);renderAppointments();e.target.reset();toast('تم حفظ طلب الموعد محلياً');
+ if('Notification'in window&&Notification.permission==='granted')notifyUpcomingAppointments();
+};
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];writeStore('favorites',favorites);renderSearch();renderHome();renderFavorites();toast(favorites.includes(id)?'أضيف إلى المفضلة':'تحذف من المفضلة')}
+function startChat(id){
+ activeChat=pros.find(p=>p.id===id)||pros[0];
+ document.getElementById('chatAvatar').textContent=activeChat.initial;document.getElementById('chatName').textContent=activeChat.name;document.getElementById('chatJob').textContent=activeChat.job;
+ const history=chatHistory[activeChat.id]||[];
+ document.getElementById('chatMessages').innerHTML='<div class="bubble theirs">مرحبا بك، كيف يمكنني مساعدتك؟ <small style="display:block;opacity:.65">رسالة تجريبية</small></div>'+history.map(m=>`<div class="bubble ${m.kind==='file'?'mine':'mine'}">${m.kind==='file'?'📎 '+escapeText(m.text):escapeText(m.text)}</div>`).join('');
+ pendingChatFiles=[];document.getElementById('chatFileList').innerHTML='';go('messages');
+}
+function handleChatFiles(input){
+ pendingChatFiles=Array.from(input.files||[]);
+ document.getElementById('chatFileList').innerHTML=pendingChatFiles.map(f=>`<span class="file-chip">📎 ${escapeText(f.name)} (${Math.ceil(f.size/1024)} KB)</span>`).join('');
+}
+function sendMessage(e){
+ e.preventDefault();const input=document.getElementById('chatInput'),value=input.value.trim(),box=document.getElementById('chatMessages');
+ if(value){box.insertAdjacentHTML('beforeend',`<div class="bubble mine">${escapeText(value)}</div>`);(chatHistory[activeChat.id]??=[]).push({kind:'text',text:value});input.value=''}
+ pendingChatFiles.forEach(f=>{box.insertAdjacentHTML('beforeend',`<div class="bubble mine">📎 ${escapeText(f.name)} <small>مرفق تجريبي — لم يتم رفعه إلى خادم</small></div>`);(chatHistory[activeChat.id]??=[]).push({kind:'file',text:f.name})});
+ writeStore('chatHistory',chatHistory);pendingChatFiles=[];document.getElementById('chatFiles').value='';document.getElementById('chatFileList').innerHTML='';box.scrollTop=box.scrollHeight;
+}
+const previousOpenPro=openPro;
+openPro=function(id){
+ previousOpenPro(id);
+ const p=pros.find(x=>x.id===id),reviews=professionalReviews[id]||[];
+ const target=document.getElementById('professionalContent');
+ const avg=reviews.length?(reviews.reduce((a,r)=>a+r.stars,0)/reviews.length).toFixed(1):'—';
+ target.insertAdjacentHTML('beforeend',`<div class="panel" style="margin-top:14px"><div class="section-head"><h2>التقييمات والآراء</h2><span class="tag">⭐ ${avg} (${reviews.length})</span></div><div id="reviewsForPro">${reviews.map(r=>`<div class="review-card"><div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><p style="margin:5px 0">${escapeText(r.comment)}</p><small class="sub">${escapeText(r.date)}</small></div>`).join('')||'<p class="sub">لا توجد تقييمات بعد. كوني أول من يقيّم هذا المهني.</p>'}</div><form onsubmit="submitReview(event,${id})"><div class="formgrid"><div class="field"><label>التقييم من 1 إلى 5</label><select id="reviewStars" required><option value="">اختاري التقييم</option><option value="5">5 - ممتاز</option><option value="4">4 - جيد جداً</option><option value="3">3 - جيد</option><option value="2">2 - مقبول</option><option value="1">1 - ضعيف</option></select></div><div class="field"><label>رأيك</label><input id="reviewComment" required maxlength="300" placeholder="اكتبي تجربتك باختصار"></div></div><button class="secondary">إرسال التقييم</button></form><p class="sub">التقييمات محلية وتجريبية حالياً، ويجب اعتماد نظام حسابات لمنع التقييمات الوهمية قبل الإطلاق.</p></div>`);
+};
+function submitReview(e,id){
+ e.preventDefault();const stars=Number(document.getElementById('reviewStars').value),comment=document.getElementById('reviewComment').value.trim();
+ if(!stars||!comment)return;(professionalReviews[id]??=[]).unshift({stars,comment,date:new Date().toLocaleDateString('ar-DZ')});writeStore('reviews',professionalReviews);openPro(id);toast('تم حفظ تقييمك محلياً');
+}
+function renderSearch(){
+ let q=(document.getElementById('query').value||'').trim().toLowerCase(),c=document.getElementById('category').value,w=document.getElementById('wilaya').value,sp=document.getElementById('lawSpecialty')?.value||'';
+ let arr=pros.filter(p=>(!c||p.category===c)&&(!w||p.city===w)&&(!sp||p.specialty===sp)&&(!q||(p.name+p.job+p.city+p.specialty+p.exp).toLowerCase().includes(q)));
+ document.getElementById('searchResults').innerHTML=arr.length?arr.map(card).join(''):'<div class="panel empty" style="grid-column:1/-1"><div class="big">⌕</div><b>ما لقيناش نتائج مطابقة</b><p>جرّب تبدّل كلمات البحث أو الفلاتر.</p></div>';
+ document.getElementById('resultCount').textContent=arr.length+(currentLanguage==='fr'?' résultats':currentLanguage==='en'?' results':' نتائج');
+}
+function updateAppointmentOptions(){
+ const sel=document.getElementById('appointmentPro');if(!sel)return;
+ sel.innerHTML='<option value="">اختر المهني</option>'+pros.map(p=>`<option>${escapeText(p.name)}</option>`).join('');
+ const date=document.getElementById('appointmentDate');if(date)date.min=new Date().toISOString().slice(0,10);
+}
+updateAppointmentOptions();renderAppointments();renderFavorites();scheduleReminderCheck();
+
+renderHome();renderSearch();renderDocs();renderMessageContacts();renderTerms();
+</script></body></html>
